@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorxStudio — home</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#0a0a10;
+    --bg-soft:#11111a;
+    --panel:#14141e;
+    --line:rgba(255,255,255,.08);
+    --ink:#f0f0f6;
+    --muted:#a2a2b8;
+    --accent:#a78bfa;
+    --accent-soft:rgba(167,139,250,.18);
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 78% -8%, rgba(124,92,255,.22), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent)}
+
+  /* ── testata ── */
+  header{
+    position:sticky;top:0;z-index:50;
+    padding:22px 0;border-bottom:1px solid var(--line);
+    background:rgba(10,10,16,.82);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+  }
+  header .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .brand{font-size:17px;font-weight:700;letter-spacing:.01em}
+  .brand span{color:var(--accent)}
+  nav ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{position:relative;font-size:13.5px;color:var(--muted);text-decoration:none}
+  nav a:hover,nav a:focus-visible{color:var(--ink)}
+  nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;
+    background:var(--accent);opacity:0;transform:scaleX(.35);transform-origin:left;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  nav a.is-active{color:var(--ink)}
+  nav a.is-active::after{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){nav a::after{transition:none}}
+  .badge{display:inline-block;margin-left:7px;padding:1px 7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(167,139,250,.4);border-radius:99px;vertical-align:1px}
+
+  /* ── eroe ── */
+  .hero{padding:96px 0 72px}
+  .hero .label{margin-bottom:22px}
+  .hero h1{
+    font-size:clamp(38px,6.6vw,74px);
+    line-height:1.03;letter-spacing:-.035em;font-weight:800;
+    margin:0 0 24px;max-width:15ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{max-width:56ch;color:var(--muted);font-size:18px;margin:0 0 34px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:12px;font-size:14px;font-weight:600;
+    text-decoration:none;background:var(--accent);color:#0a0a10;
+    box-shadow:0 8px 30px rgba(124,92,255,.35);
+  }
+  .btn:hover,.btn:focus-visible{background:#c4b5fd}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+  .btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--accent);color:var(--accent)}
+
+  /* ── sezioni ── */
+  section{padding:76px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h, 88px) + 12px)}
+  #area{scroll-margin-top:calc(var(--header-h, 88px) + 12px)}
+  .sec-head{margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;font-weight:700;margin:10px 0 0}
+  .sec-head p{color:var(--muted);max-width:60ch;margin:14px 0 0}
+
+  /* categorie: quadratoni cliccabili in griglia */
+  /* una sola griglia a 3 colonne per tutte le categorie: i quadratoni restano
+     della stessa larghezza anche quando i progetti sono 2 o 1 */
+  .tiles{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile{
+    display:flex;flex-direction:column;min-height:220px;
+    color:var(--ink);text-decoration:none;
+    background:linear-gradient(180deg,rgba(167,139,250,.07),transparent 55%), var(--panel);
+    border:1px solid rgba(167,139,250,.35);
+    border-radius:18px;padding:28px;
+    box-shadow:0 0 0 1px rgba(167,139,250,.06), 0 18px 60px -24px rgba(124,92,255,.55);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .tile:hover,.tile:focus-visible{
+    transform:translateY(-3px);
+    border-color:rgba(167,139,250,.7);
+    box-shadow:0 0 0 1px rgba(167,139,250,.18), 0 26px 70px -20px rgba(124,92,255,.7);
+  }
+  .tile h3{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+  .tile p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+
+  /* chi sono */
+  .bio{max-width:62ch}
+  .bio p{color:var(--muted);margin:0 0 16px;font-size:17px}
+  .bio strong{color:var(--ink)}
+
+  /* note */
+  .notes{list-style:none;margin:0;padding:0}
+  .notes li{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+  .notes time{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+  .notes a{color:var(--ink);font-size:18px;text-decoration:none;letter-spacing:-.01em}
+  .notes a:hover,.notes a:focus-visible{color:var(--accent)}
+
+  /* contatti */
+  .contact{
+    display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;
+    padding:40px;border-radius:22px;
+    background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(20,20,30,.6) 60%);
+    border:1px solid rgba(167,139,250,.35);
+    box-shadow:0 24px 70px -30px rgba(124,92,255,.65);
+  }
+  .contact h2{font-size:clamp(24px,3vw,32px);margin:12px 0 0;letter-spacing:-.02em}
+  .contact p{color:var(--muted);max-width:46ch;margin:12px 0 0}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer .flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .tiles{grid-template-columns:1fr}
+    .hero{padding:64px 0 52px}
+    section{padding:56px 0}
+    .contact{padding:28px}
+  }
+  @media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="brand">Torx<span>Studio</span></div>
+      <nav aria-label="Principale">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#webapp-3d">Web app 3D nel browser</a></li>
+          <li><a href="#iot-cloud">IoT e cloud</a></li>
+          <li><a href="#didattica">Didattica</a></li>
+          <li><a href="#chi-sono">Chi sono</a></li>
+          <li><a href="#note">Note</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+          <li><a href="#area">Area riservata <span class="badge">in arrivo</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home" style="border-top:none">
+    <div class="wrap">
+      <p class="label">Anteprima di stile</p>
+      <h1>Strumenti costruiti, misurati, <em>documentati</em>.</h1>
+      <p>Webapp e attività nate in laboratorio: ogni cosa ha una pagina, ogni esperimento lascia traccia.</p>
+      <div class="actions">
+        <a class="btn" href="#webapp-3d">Guarda le webapp</a>
+        <a class="btn ghost" href="#contatti">Contattami</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="webapp-3d">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">01 — Categoria</p>
+        <h2>Web app 3D nel browser</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="https://torcentemaker.github.io/1DOF_WEBAPP/">
+          <h3>1-DOF Web App</h3>
+          <p>Modello 3D del braccio con comando del servo via USB (Web Serial) o Wi-Fi, waypoint e riproduzione.</p>
+          <div class="tagrow"><span class="tag">3D</span><span class="tag">Web Serial</span><span class="tag">ESP32</span></div>
+        </a>
+        <a class="tile" href="https://torcentemaker.github.io/simulatore-robotico-3-dof/">
+          <h3>Manipolatore 3-DOF</h3>
+          <p>Simulatore del manipolatore: slider dei tre giunti e telemetria dell'end-effector.</p>
+          <div class="tagrow"><span class="tag">3D</span><span class="tag">cinematica</span></div>
+        </a>
+        <a class="tile" href="https://torcentemaker.github.io/modello-umano-3d/">
+          <h3>Manichino 3D</h3>
+          <p>Cinematica diretta e inversa su un manichino articolato, con pose salvabili e animazione.</p>
+          <div class="tagrow"><span class="tag">3D</span><span class="tag">cinematica inversa</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="iot-cloud">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">02 — Categoria</p>
+        <h2>IoT e cloud</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="smart-greenhouse.html">
+          <h3>Smart Greenhouse</h3>
+          <p>DHT11 e umidità del terreno su ESP32-C3, dati inviati a Google Sheets e comandi ON/OFF in ritorno.</p>
+          <div class="tagrow"><span class="tag">ESP32-C3</span><span class="tag">Google Sheets</span></div>
+        </a>
+        <a class="tile" href="energy-meter.html">
+          <h3>Energy Meter</h3>
+          <p>INA219 su ESP32-C3: media dei campioni, accumulo in Wh, invio a Google Sheets.</p>
+          <div class="tagrow"><span class="tag">ESP32-C3</span><span class="tag">INA219</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="didattica">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">03 — Categoria</p>
+        <h2>Didattica</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="impiccato.html">
+          <h3>L'Impiccato in classe</h3>
+          <p>Gioco per la LIM con area professore e audio sintetizzato nel browser.</p>
+          <div class="tagrow"><span class="tag">didattica</span><span class="tag">LIM</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="chi-sono">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">04 — Chi sono</p>
+      </div>
+      <div class="bio">
+        <p><strong>Lavoro da solo, con metodo.</strong> Costruisco strumenti piccoli e verificabili, poi li racconto qui, con quello che ho misurato.</p>
+        <p>Se un progetto non è pronto resta in bozza: lo stato mostrato in elenco è quello vero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="note">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">05 — Note</p>
+      </div>
+      <ul class="notes">
+        <li><time datetime="2026-12-18">18 dic 2026</time><a href="#">Perché un sito statico è la scelta giusta per questo banco</a></li>
+        <li><time datetime="2026-11-30">30 nov 2026</time><a href="#">Partitore 2:1 sul potenziometro: le misure fatte</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="label" style="margin:0">Modulo di contatto</p>
+          <h2>Scrivimi</h2>
+          <p>Per informazioni, materiale o una richiesta: compila il modulo, lo leggo io e ti rispondo.</p>
+        </div>
+        <a class="btn" href="#">Apri il modulo di contatto</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>TorxStudio · anteprima di stile · variante B</span>
+      <span class="flag" id="area">Area riservata: prevista</span>
+    </div>
+  </footer>
+
+<script>
+  /* Evidenzia la voce di menu della sezione che si sta leggendo. */
+  (function(){
+    var header = document.querySelector('header');
+    /* La testata è sticky e su schermi stretti va su più righe: l'ancoraggio
+       delle sezioni deve stare sotto l'altezza reale, non a un valore fisso. */
+    function setHeaderHeight(){
+      document.documentElement.style.setProperty('--header-h', header.getBoundingClientRect().height + 'px');
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    window.addEventListener('load', setHeaderHeight);
+    var links = Array.prototype.slice.call(document.querySelectorAll('header nav a[href^="#"]'));
+    var byId = {};
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      if (id) byId[id] = a;
+    });
+    var targets = Array.prototype.slice
+      .call(document.querySelectorAll('section[id]'))
+      .filter(function(el){ return byId[el.id]; });
+    if (!targets.length) return;
+
+    var current = null;
+    function setActive(el){
+      if (el === current) return;
+      current = el;
+      links.forEach(function(a){
+        var on = a === byId[el.id];
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var line = header.getBoundingClientRect().bottom + Math.min(window.innerHeight * 0.25, 200);
+      var picked = targets[0];
+      var doc = document.scrollingElement || document.documentElement;
+      var atBottom = window.innerHeight + window.pageYOffset >= doc.scrollHeight - 2;
+      for (var i = 0; i < targets.length; i++){
+        if (targets[i].getBoundingClientRect().top <= line) picked = targets[i];
+      }
+      /* A fondo pagina l'ultima sezione non arriva mai sotto la testata: la si attiva quando il fondo è visibile. */
+      if (atBottom) picked = targets[targets.length - 1];
+      setActive(picked);
+    }
+    function request(){ if (!ticking){ ticking = true; window.requestAnimationFrame(update); } }
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', update);
+    update();
+  })();
+</script>
+
+</body>
+</html>
